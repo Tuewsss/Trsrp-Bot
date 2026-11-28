@@ -49,15 +49,25 @@
             <div class="numeros" data-numeros></div>
           </div>
 
-          <figure class="hero-foto cai" style="margin: 0">
-            <div class="polaroid">
-              <span class="fita a"></span>
-              <span data-clipe></span>
-              <img src="/logo.webp" alt="Logo do TRANSEX RP: um coração em aquarela cercado de recortes de cisne, cavalo de carrossel e pássaros" />
-              <figcaption class="legenda" data-legenda></figcaption>
+          <!-- polaroid com recado no verso: tire o clipe e as fitas para virar a foto (foto.js) -->
+          <figure class="hero-foto cai" data-foto style="margin: 0">
+            <div class="foto-virar">
+              <div class="polaroid foto-frente">
+                <img src="/logo.webp" alt="Logo do TRANSEX RP: um coração em aquarela cercado de recortes de cisne, cavalo de carrossel e pássaros" />
+                <figcaption class="legenda" data-legenda></figcaption>
+              </div>
+              <div class="foto-verso" aria-hidden="true">
+                <span class="verso-titulo" data-recados-titulo></span>
+                <ul class="verso-recados" data-recados></ul>
+                <span class="verso-assinatura" data-recados-assinatura></span>
+                <span class="verso-carimbo" data-recados-carimbo></span>
+              </div>
             </div>
-            <span class="fita b"></span>
+            <span class="peca fita a" role="button" tabindex="0" aria-label="Descolar a fita de cima"></span>
+            <span class="peca peca-clipe" role="button" tabindex="0" aria-label="Tirar o clipe" data-clipe></span>
+            <span class="peca fita b" role="button" tabindex="0" aria-label="Descolar a fita do canto"></span>
             <img class="recorte recorte-frente" src="/recortes/azevinho.png" alt="" style="--w: 170px; left: -74px; bottom: -46px; --r: -24deg" />
+            <p class="foto-dica" data-foto-dica aria-live="polite"></p>
           </figure>
         </div>
       </header>
@@ -78,7 +88,7 @@
             <img class="recorte" data-cai src="/recortes/rosa.png" alt="" style="--w: 100px; left: 40px; bottom: -110px; --r: 5deg" />
             <!-- cartão de apresentação -->
             <article class="bot-cartao cai">
-              <span class="fita"></span>
+              <span class="fita listrada"></span>
               <img class="recorte" data-cai src="/recortes/pardal.png" alt="" style="--w: 104px; right: 150px; top: -76px; --r: 0deg" />
               <span class="carimbo-exclusivo">exclusivo<small>TRANSEX RP</small></span>
               <span class="chamada">cartão de apresentação</span>

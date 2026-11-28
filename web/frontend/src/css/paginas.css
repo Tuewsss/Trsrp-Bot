@@ -12,12 +12,71 @@
 .hero .container { display: grid; grid-template-columns: 1.05fr 1fr; gap: 70px; align-items: center; position: relative; z-index: 1; }
 
 .hero-foto { position: relative; --r: -3deg; max-width: 520px; justify-self: center; width: 100%; }
-.hero-foto .polaroid { --r: -3deg; padding: 14px 14px 54px; box-shadow: var(--sombra-forte); }
+.hero-foto .polaroid { --r: 0deg; padding: 14px 14px 54px; box-shadow: var(--sombra-forte); }
 .hero-foto .polaroid img { aspect-ratio: 1; object-fit: cover; width: 100%; }
 .hero-foto .legenda { position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; font-family: var(--f-letra); font-size: 1.4rem; color: var(--grafite); }
 .hero-foto .fita.a { top: -12px; left: 34%; transform: rotate(-4deg); }
 .hero-foto .fita.b { bottom: 36px; right: -30px; transform: rotate(-38deg); width: 90px; }
-.hero-foto .clipe { top: -26px; right: 46px; transform: rotate(8deg); }
+
+/* ---- polaroid que vira: frente (logo) e verso (recados) ----
+   o giro de -3deg e o 3D ficam no .foto-virar, controlados pelo foto.js */
+.foto-virar { position: relative; transform-style: preserve-3d; transform: rotate(-3deg); }
+.foto-frente, .foto-verso { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.hero-foto.solta .foto-virar { cursor: pointer; }
+.foto-virar:focus-visible { outline: 1.5px dashed var(--tinta); outline-offset: 8px; }
+
+.foto-verso {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  padding: 8% 9% 7%;
+  background: var(--papel-claro);
+  box-shadow: var(--sombra-forte);
+  container-type: inline-size;
+  color: var(--tinta);
+}
+.foto-verso::before { content: ''; position: absolute; inset: 0; background: var(--grao), var(--fibras); opacity: 0.3; pointer-events: none; z-index: -1; }
+.verso-titulo { font-family: var(--f-script); font-size: 11cqi; line-height: 1.1; color: var(--grafite); }
+.verso-recados { list-style: none; margin: 4cqi 0 0; padding: 0; flex: 1; display: flex; flex-direction: column; justify-content: space-around; }
+.verso-recados li { padding: 0.6cqi 0 0.9cqi; border-bottom: 1px solid rgba(28, 27, 26, 0.16); font-family: var(--f-letra); font-size: clamp(0.72rem, 4.4cqi, 1.18rem); line-height: 1.5; }
+.verso-assinatura { align-self: flex-end; margin-top: 3cqi; font-family: var(--f-letra); font-size: clamp(0.7rem, 3.8cqi, 1.05rem); color: var(--grafite); }
+/* tinta: o texto aparece da esquerda pra direita, como se fosse escrito (foto.js) */
+.foto-verso .tinta { display: inline-block; clip-path: inset(-0.6em 100% -0.6em -0.6em); }
+.foto-verso.escrito .tinta { clip-path: none; }
+.verso-recados .nome { background: linear-gradient(currentColor, currentColor) left 96% / 0 1px no-repeat; transition: background-size 0.45s ease; }
+.verso-recados .nome.riscado { background-size: 100% 1px; }
+.verso-carimbo {
+  position: absolute;
+  top: 7%;
+  right: 7%;
+  rotate: 12deg;
+  padding: 1.2cqi 2.4cqi 0.8cqi;
+  border: 2px solid var(--tinta);
+  border-radius: 3px;
+  outline: 1px solid var(--tinta);
+  outline-offset: 2px;
+  font-family: var(--f-maquina);
+  font-size: 3cqi;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+}
+
+/* peças que dá pra arrancar: clipe e fitas */
+.hero-foto .peca { cursor: grab; touch-action: none; transition: translate 0.2s ease; }
+.hero-foto .peca:hover { translate: 0 -2px; }
+.hero-foto .peca:focus-visible { outline: 1.5px dashed var(--tinta); outline-offset: 4px; }
+.peca-clipe { position: absolute; top: -34px; right: 38px; padding: 8px; z-index: 4; transform: rotate(8deg); }
+.peca-clipe .clipe { position: static; display: block; }
+/* marquinha de cola que fica no papel quando a fita sai */
+.hero-foto .fita.residuo { background: rgba(196, 190, 178, 0.22); backdrop-filter: none; box-shadow: none; pointer-events: none; z-index: 2; transition: opacity 0.3s; }
+.hero-foto.virada .fita.residuo { opacity: 0; } /* a cola fica na frente, não aparece no verso */
+
+.foto-dica { position: absolute; left: 0; right: 0; top: calc(100% + 20px); margin: 0; text-align: center; font-family: var(--f-maquina); font-size: 0.78rem; letter-spacing: 0.06em; color: var(--grafite); }
+.foto-prender { margin-left: 6px; padding: 0; border: 0; background: none; font: inherit; color: var(--tinta); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
 .hero-texto .chamada { display: block; margin-bottom: 18px; }
 .hero-texto h1 { font-size: clamp(4rem, 10vw, 7.4rem); }
@@ -148,10 +207,7 @@
 .bot-ponto {
   --r: 0deg;
   position: relative;
-  background: var(--papel-claro);
-  border: 1px solid var(--linha);
-  padding: 20px 20px 18px;
-  box-shadow: var(--sombra);
+  padding: 22px 22px 20px; /* o papel (rasgado) vem da classe .rasgado, em papel.css */
   transform: rotate(var(--r));
 }
 .bot-ponto:nth-child(even) { translate: 0 36px; }
@@ -181,7 +237,8 @@
   max-width: 380px;
   background: var(--fita);
   padding: 4px 16px;
-  clip-path: polygon(1% 0, 99% 6%, 100% 50%, 98% 100%, 0 94%, 2% 50%);
+  -webkit-mask: var(--mascara-fita);
+  mask: var(--mascara-fita);
   transform: rotate(-1deg);
 }
 .busca input { width: 100%; border: 0; background: transparent; font: inherit; font-family: var(--f-rotulo); font-size: 1rem; padding: 8px 0; color: var(--tinta); outline: none; }

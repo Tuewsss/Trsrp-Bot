@@ -13,6 +13,24 @@ export const conteudo = {
     'Um lugar que começou, quase caiu e hoje segue de pé. É o *nosso canto*, onde a gente perde um bom tempo jogando.',
   legendaFoto: 'Christmas Time',
 
+  // Neve caindo no fundo de todas as páginas (true = liga, false = desliga)
+  neve: true,
+
+  // Verso da polaroid do topo: aparece quando tiram o clipe e as fitas e viram a foto
+  recados: {
+    titulo: 'recados de Natal',
+    lista: [
+      ['Genevive', 'uma pizza de nevada'],
+      ['Marcu', 'aaaahh loca!'],
+      ['Blair', 'nossa mandraka!'],
+      ['Duda', 'Miar menos!'],
+      ['Henry', 'boa noite pai!'],
+      ['Rina', 'nossa mãe manhosa'],
+    ],
+    assinatura: 'com carinho, TRANSEX RP',
+    carimbo: 'Natal · 2026',
+  },
+
   // Tela de abertura de Natal (loading do site)
   carta: {
     titulo: 'Feliz Natal',

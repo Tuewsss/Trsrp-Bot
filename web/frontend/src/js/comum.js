@@ -1,5 +1,6 @@
 // Peças usadas em todas as páginas: menu, rodapé, avatar, desenhos em SVG...
 import { conteudo } from './conteudo.js';
+import { iniciarNeve } from './fundo.js';
 
 // SEMPRE use isso antes de colocar texto de usuário (bio, nome) no HTML.
 // Impede que alguém escreva <script> na bio e rode código no site.
@@ -42,6 +43,21 @@ export function avatar(m, classe = '') {
   return `<div class="impresso ${classe}"><img src="${esc(src)}" alt="" loading="lazy" referrerpolicy="no-referrer"></div>`;
 }
 
+// ---------- papel rasgado ----------
+// Filtro SVG usado em `filter: url(#rasgo)` (papel.css):
+// 1. ondula a borda (rasgo grande) e depois a deixa serrilhada (fibras)
+// 2. por baixo, uma franja branca um pouco maior: o miolo do papel que aparece quando ele é rasgado
+const filtroRasgo = `<filter id="rasgo" x="-6%" y="-12%" width="112%" height="124%" color-interpolation-filters="sRGB">
+  <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="4" seed="4" result="onda"/>
+  <feDisplacementMap in="SourceGraphic" in2="onda" scale="11" xChannelSelector="R" yChannelSelector="G" result="miolo"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="9" result="fiapo"/>
+  <feDisplacementMap in="miolo" in2="fiapo" scale="5" xChannelSelector="R" yChannelSelector="G" result="serrilha"/>
+  <feMorphology in="serrilha" operator="dilate" radius="1.6" result="franja"/>
+  <feFlood flood-color="#fffefb"/>
+  <feComposite in2="franja" operator="in" result="branco"/>
+  <feMerge><feMergeNode in="branco"/><feMergeNode in="serrilha"/></feMerge>
+</filter>`;
+
 // ---------- menu e rodapé ----------
 
 export function montarNav(atual) {
@@ -57,8 +73,9 @@ export function montarNav(atual) {
     'afterbegin',
     `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${[1, 2, 3]
       .map((n) => filtro(`ferve-${n}`, 0.06, 2.5, n * 7) + filtro(`mancha-${n}`, 0.012, 34, n * 13))
-      .join('')}</defs></svg>`,
+      .join('')}${filtroRasgo}</defs></svg>`,
   );
+  iniciarNeve(); // neve do fundo (fundo.js), em todas as páginas
 
   document.body.insertAdjacentHTML(
     'afterbegin',

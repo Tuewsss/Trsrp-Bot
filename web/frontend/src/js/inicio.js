@@ -6,6 +6,7 @@ import { api } from './api.js';
 import { conteudo } from './conteudo.js';
 import { esc, numero, svg, montarNav, montarRodape, animarEntrada } from './comum.js';
 import { iniciarEfeitos } from './efeitos.js';
+import { iniciarFoto } from './foto.js';
 
 montarNav('inicio');
 montarRodape();
@@ -14,7 +15,8 @@ montarRodape();
 document.querySelector('[data-chamada]').textContent = conteudo.chamada;
 document.querySelector('[data-legenda]').textContent = conteudo.legendaFoto;
 document.querySelectorAll('[data-coracao]').forEach((el) => (el.innerHTML = svg.coracao));
-document.querySelectorAll('[data-clipe]').forEach((el) => (el.outerHTML = svg.clipe));
+document.querySelectorAll('[data-clipe]').forEach((el) => (el.innerHTML = svg.clipe));
+iniciarFoto(); // polaroid do topo: clipe, fitas e recados no verso
 
 // Passarinhos voando atrás do hero
 const revoada = document.querySelector('.revoada');
@@ -38,7 +40,7 @@ document.querySelector('[data-bot-comandos]').innerHTML = bot.comandos
   .join('');
 document.querySelector('[data-bot-pontos]').innerHTML = bot.pontos
   .map(
-    (p, i) => `<li class="bot-ponto cai" style="--r:${[-1.2, 1, 0.8, -0.9][i % 4]}deg">
+    (p, i) => `<li class="bot-ponto cai rasgado"style="--r:${[-1.2, 1, 0.8, -0.9][i % 4]}deg">
       <span class="num">Nº ${String(i + 1).padStart(2, '0')}</span>
       <h3>${esc(p.titulo)}</h3>
       <p>${esc(p.texto)}</p>

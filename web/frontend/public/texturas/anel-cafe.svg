@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <!-- marca de xícara: anéis tortos (turbulência) e um pouco borrados -->
+  <filter id="t" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="3" seed="5" result="r"/>
+    <feDisplacementMap in="SourceGraphic" in2="r" scale="10" xChannelSelector="R" yChannelSelector="G"/>
+    <feGaussianBlur stdDeviation="0.7"/>
+  </filter>
+  <g filter="url(#t)" fill="none" stroke-linecap="round">
+    <circle cx="120" cy="120" r="88" stroke="rgba(72, 66, 58, 0.05)" stroke-width="10"/>
+    <circle cx="120" cy="120" r="92" stroke="rgba(72, 66, 58, 0.15)" stroke-width="2.2"/>
+    <path d="M44 162 A90 90 0 0 1 70 46" stroke="rgba(72, 66, 58, 0.12)" stroke-width="3.5"/>
+    <path d="M178 196 A96 96 0 0 0 214 130" stroke="rgba(72, 66, 58, 0.1)" stroke-width="1.6"/>
+  </g>
+</svg>
