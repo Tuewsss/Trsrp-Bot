@@ -18,6 +18,10 @@
   --f-script: 'Pinyon Script', 'Brush Script MT', cursive;
   --f-rotulo: 'Jost', 'Futura', 'Century Gothic', sans-serif; /* rótulos, menu, botões, textos pequenos */
   --f-texto: 'Libre Caslon Text', Georgia, serif;
+  --f-maquina: 'Special Elite', 'Courier New', monospace; /* datilografado: etiquetas de arquivo, números, carimbos */
+  --f-antigo: 'IM Fell English', 'Libre Caslon Text', Georgia, serif; /* impresso antigo: descrição e bio */
+  --f-gotica: 'UnifrakturMaguntia', 'Old English Text MT', serif; /* cabeçalho de jornal: só o "rp" da marca */
+  --f-letra: 'Petit Formal Script', 'Pinyon Script', cursive; /* cursiva legível pra textos pequenos */
 
   --sombra: 0 1px 1px rgba(0, 0, 0, 0.08), 0 6px 14px -6px rgba(0, 0, 0, 0.28);
   --sombra-forte: 0 2px 2px rgba(0, 0, 0, 0.1), 0 18px 30px -12px rgba(0, 0, 0, 0.35);
@@ -75,13 +79,13 @@ a { color: inherit; }
   margin: 0;
 }
 .script { font-family: var(--f-script); font-weight: 400; }
-.maquina { font-family: var(--f-rotulo); letter-spacing: 0.04em; }
+.maquina { font-family: var(--f-maquina); letter-spacing: 0.02em; }
 
 .chamada {
-  font-family: var(--f-rotulo);
+  font-family: var(--f-maquina);
   font-size: 0.82rem;
   text-transform: uppercase;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.12em;
   color: var(--grafite);
 }
 
@@ -113,7 +117,7 @@ a { color: inherit; }
 }
 .nav .container { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 64px; }
 .nav .marca { font-family: var(--f-titulo); font-weight: 900; font-size: 1.35rem; text-decoration: none; letter-spacing: 0.04em; }
-.nav .marca .script { font-weight: 400; font-size: 1.5rem; margin-left: 4px; }
+.nav .marca .script { font-family: var(--f-gotica); font-weight: 400; font-size: 1.3rem; margin-left: 4px; letter-spacing: 0; }
 .nav ul { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; }
 .nav ul a {
   font-family: var(--f-rotulo);
@@ -264,16 +268,16 @@ a { color: inherit; }
   place-items: center;
   padding: 14px 16px 14px 22px;
   border-right: 2px dashed var(--cinza);
-  font-family: var(--f-rotulo);
+  font-family: var(--f-maquina);
   writing-mode: vertical-rl;
   transform: rotate(180deg);
   font-size: 0.72rem;
   letter-spacing: 0.2em;
 }
 .ingresso .corpo { padding: 14px 26px 14px 20px; display: grid; gap: 2px; }
-.ingresso .corpo .topo { font-family: var(--f-rotulo); font-size: 0.78rem; letter-spacing: 0.24em; border: 1.5px solid var(--tinta); justify-self: start; padding: 1px 8px; }
+.ingresso .corpo .topo { font-family: var(--f-maquina); font-size: 0.78rem; letter-spacing: 0.2em; border: 1.5px solid var(--tinta); justify-self: start; padding: 1px 8px; }
 .ingresso .corpo strong { font-family: var(--f-titulo); font-size: 1.55rem; line-height: 1.1; }
-.ingresso .corpo small { font-family: var(--f-script); font-size: 1.3rem; color: var(--grafite); line-height: 1; }
+.ingresso .corpo small { font-family: var(--f-letra); font-size: 1.05rem; color: var(--grafite); line-height: 1; }
 
 /* ---------- botões e etiquetas ---------- */
 
@@ -351,13 +355,13 @@ a { color: inherit; }
 }
 
 .rodape-marca .titulo { font-size: 2.2rem; text-decoration: none; letter-spacing: 0.03em; display: inline-block; }
-.rodape-marca .titulo .script { font-weight: 400; font-size: 0.8em; color: var(--grafite); }
-.rodape-marca .assinatura { display: block; font-size: 1.7rem; color: var(--grafite); margin-top: 6px; line-height: 1; }
+.rodape-marca .titulo .script { font-family: var(--f-gotica); font-weight: 400; font-size: 0.72em; color: var(--grafite); letter-spacing: 0; }
+.rodape-marca .assinatura { display: block; font-family: var(--f-letra); font-size: 1.3rem; color: var(--grafite); margin-top: 6px; line-height: 1; }
 .rodape-marca p {
   margin: 14px 0 0;
-  font-family: var(--f-rotulo);
+  font-family: var(--f-maquina);
   font-size: 0.75rem;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--cinza);
   max-width: 30ch;
@@ -399,7 +403,7 @@ a { color: inherit; }
   border: 1px solid var(--linha);
 }
 .selo-miolo img { width: 88px; }
-.selo-miolo span { font-family: var(--f-rotulo); font-size: 0.55rem; letter-spacing: 0.2em; }
+.selo-miolo span { font-family: var(--f-maquina); font-size: 0.55rem; letter-spacing: 0.14em; }
 .selo-miolo strong { font-family: var(--f-titulo); font-size: 1.1rem; line-height: 1; }
 
 .rodape-base {
@@ -410,9 +414,9 @@ a { color: inherit; }
   margin-top: 56px;
   padding-top: 16px;
   border-top: 1px solid rgba(28, 27, 26, 0.18);
-  font-family: var(--f-rotulo);
+  font-family: var(--f-maquina);
   font-size: 0.72rem;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--grafite);
 }
@@ -434,4 +438,4 @@ a { color: inherit; }
 }
 
 /* Jost fica melhor um pouco mais encorpada nos rótulos em maiúsculas */
-.chamada, .nav ul a, .botao-papel, .etiqueta, .ingresso .canhoto, .ingresso .corpo .topo, .canhoto-num span { font-weight: 500; }
+.nav ul a, .botao-papel, .etiqueta { font-weight: 500; }

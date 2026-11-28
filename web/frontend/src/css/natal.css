@@ -75,7 +75,7 @@ html.travado { overflow: hidden; }
   min-height: 1.6em;
   margin: 0;
   max-width: 34ch;
-  font: clamp(0.95rem, 2.6vw, 1.1rem) / 1.6 var(--f-rotulo);
+  font: clamp(0.95rem, 2.6vw, 1.1rem) / 1.6 var(--f-maquina);
   color: var(--grafite);
 }
 .natal-msg.digitando::after {
@@ -114,8 +114,8 @@ html.travado { overflow: hidden; }
   left: 0;
   right: 0;
   margin: 0;
-  font: 0.75rem var(--f-rotulo);
-  letter-spacing: 0.15em;
+  font: 0.75rem var(--f-maquina);
+  letter-spacing: 0.1em;
   text-align: center;
   color: var(--cinza);
   opacity: 0;

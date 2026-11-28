@@ -45,7 +45,7 @@ function tracosDoBot() {
   const secao = document.querySelector('#bot');
   quandoAparecer(secao.querySelector('.bot-grade'), () => {
     const grupo = [
-      riscar(secao.querySelector('.bot-cartao h3'), { type: 'highlight', color: 'rgba(28, 27, 26, 0.13)', iterations: 1, multiline: true }),
+      riscar(secao.querySelector('.bot-cartao h3 span'), { type: 'highlight', color: 'rgba(28, 27, 26, 0.13)', iterations: 1, multiline: true }),
       ...[...secao.querySelectorAll('.bot-ponto h3')].map((h) => riscar(h, { type: 'underline', padding: 1, iterations: 1, animationDuration: 450 })),
     ].filter(Boolean);
     // espera os papéis terminarem de cair
