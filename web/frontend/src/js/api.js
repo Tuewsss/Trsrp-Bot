@@ -1,6 +1,5 @@
-// Conversa com o backend. Se ele não responder, usa os dados de exemplo.
+// Conversa com o backend. Se ele não responder, devolve null (a página mostra que está fora do ar).
 import { conteudo } from './conteudo.js';
-import * as exemplos from './exemplos.js';
 
 let cacheServidor;
 
@@ -17,31 +16,20 @@ async function pegar(caminho) {
   }
 }
 
-// Tenta a API; se falhar (desligada, sem internet), cai no exemplo
-async function comReserva(caminho, reserva) {
+// API desligada ou sem internet: null, pra página saber que não conseguiu buscar
+async function tentar(caminho) {
   try {
     return await pegar(caminho);
   } catch {
-    return reserva();
+    return null;
   }
 }
 
-const ordenar = (lista, ordem) =>
-  [...lista].sort((a, b) => (ordem === 'nome' ? a.nome.localeCompare(b.nome) : b.xp - a.xp));
-
 export const api = {
   // guardado: a página e o rodapé pedem ao mesmo tempo, mas só vai 1 requisição
-  servidor: () => (cacheServidor ??= comReserva('/servidor', () => exemplos.servidor)),
-  staff: () => comReserva('/staff', () => exemplos.staff),
-  ranking: (limite = 5) => comReserva(`/ranking?limite=${limite}`, () => ordenar(exemplos.membros, 'xp').slice(0, limite)),
-  membros: (busca = '', ordem = 'nivel') =>
-    comReserva(`/membros?busca=${encodeURIComponent(busca)}&ordem=${ordem}`, () =>
-      ordenar(exemplos.membros.filter((m) => m.nome.toLowerCase().includes(busca.toLowerCase())), ordem),
-    ),
-  membro: (id) =>
-    comReserva(`/membros/${encodeURIComponent(id)}`, () => {
-      const lista = ordenar(exemplos.membros, 'xp');
-      const i = lista.findIndex((m) => m.user_id === id);
-      return i < 0 ? null : { ...lista[i], posicao: i + 1 };
-    }),
+  servidor: () => (cacheServidor ??= tentar('/servidor')),
+  staff: () => tentar('/staff'),
+  ranking: (limite = 5) => tentar(`/ranking?limite=${limite}`),
+  membros: (busca = '', ordem = 'nivel') => tentar(`/membros?busca=${encodeURIComponent(busca)}&ordem=${ordem}`),
+  membro: (id) => tentar(`/membros/${encodeURIComponent(id)}`),
 };

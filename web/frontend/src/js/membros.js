@@ -26,6 +26,13 @@ function cartao(m) {
 async function carregar() {
   const busca = campoBusca.value.trim();
   const lista = await api.membros(busca, ordem);
+  if (!lista) {
+    grade.innerHTML = `<div class="vazio" style="grid-column: 1 / -1">
+         <span class="script">O álbum está fechado agora…</span>
+         Não deu pra buscar os perfis. Tente de novo daqui a pouco.
+       </div>`;
+    return;
+  }
   grade.innerHTML = lista.length
     ? lista.map(cartao).join('')
     : `<div class="vazio" style="grid-column: 1 / -1">

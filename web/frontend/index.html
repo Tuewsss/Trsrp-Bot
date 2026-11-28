@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>TRANSEX RP ♥</title>
-    <meta name="description" content="Servidor de Discord TRANSEX RP: membros, staff, regras e convite." />
+    <meta name="description" content="Servidor de Discord TRANSEX RP: membros, níveis, perfis e o bot da casa." />
     <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
     <link rel="apple-touch-icon" href="/favicon-192.png" />
     <script type="module" src="/src/js/inicio.js"></script>
@@ -33,14 +33,16 @@
             <p class="descricao" data-descricao>&nbsp;</p>
 
             <div class="hero-acoes">
-              <a class="ingresso" data-convite href="#" target="_blank" rel="noopener">
-                <span class="canhoto">Nº 000001</span>
+              <!-- servidor privado: o ingresso não leva a lugar nenhum, só avisa que a entrada é por convite -->
+              <div class="ingresso" role="note" aria-label="Servidor privado: a entrada é só com convite de quem já está lá">
+                <span class="canhoto" data-ingresso-num>Nº ——————</span>
                 <span class="corpo">
                   <span class="topo">ADMITS ONE</span>
-                  <strong>Entrar no servidor</strong>
-                  <small>te esperamos lá</small>
+                  <strong>Só com convite</strong>
+                  <small>quem é de lá te chama</small>
                 </span>
-              </a>
+                <span class="carimbo-privado" aria-hidden="true">privado</span>
+              </div>
               <a class="botao-papel" href="membros.html">ver membros <span data-coracao></span></a>
             </div>
 

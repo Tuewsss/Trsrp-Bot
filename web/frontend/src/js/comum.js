@@ -1,5 +1,4 @@
 // Peças usadas em todas as páginas: menu, rodapé, avatar, desenhos em SVG...
-import { api } from './api.js';
 import { conteudo } from './conteudo.js';
 
 // SEMPRE use isso antes de colocar texto de usuário (bio, nome) no HTML.
@@ -94,7 +93,7 @@ export function montarRodape() {
 
         <div class="rodape-links">
           <span class="chamada">servidor</span>
-          <a data-convite href="${esc(conteudo.conviteUrl)}" target="_blank" rel="noopener">Entrar no Discord ↗</a>
+          <span class="rodape-privado">Privado, só com convite</span>
           <a href="#" data-topo>Voltar ao topo ↑</a>
         </div>
 
@@ -116,8 +115,6 @@ export function montarRodape() {
     e.preventDefault();
     scrollTo({ top: 0, behavior: 'smooth' });
   });
-  // convite real vem da API (na página inicial ela já é chamada; o resultado fica guardado)
-  api.servidor().then((s) => s?.convite_url && document.querySelectorAll('[data-convite]').forEach((a) => (a.href = s.convite_url)));
 }
 
 // Papéis "caem" na mesa quando aparecem na tela

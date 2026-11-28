@@ -7,9 +7,6 @@ export const conteudo = {
   // Sem VITE_API_URL: em desenvolvimento usa localhost:3001, no site publicado usa /api do mesmo endereço
   apiUrl: import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:3001/api' : '/api'),
 
-  // Usado se a API não mandar o convite (CONVITE_URL no .env do backend)
-  conviteUrl: import.meta.env.VITE_CONVITE_URL || '#',
-
   chamada: 'servidor de discord · roleplay & amizades',
   // o trecho entre *asteriscos* ganha um sublinhado feito à mão
   descricao:

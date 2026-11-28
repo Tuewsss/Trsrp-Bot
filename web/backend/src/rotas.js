@@ -20,7 +20,7 @@ rotas.get('/servidor', (_req, res) => {
   const s = db.prepare('SELECT nome, icone_url, banner_url, descricao, membros_total, membros_online, criado_em, atualizado_em FROM servidor WHERE id = 1').get();
   const { publicos } = db.prepare(`SELECT COUNT(*) AS publicos FROM membros WHERE ${ATIVO} AND publico = 1`).get();
   const { mensagens } = db.prepare(`SELECT COALESCE(SUM(mensagens), 0) AS mensagens FROM membros WHERE ${ATIVO}`).get();
-  res.json({ ...s, perfis_publicos: publicos, mensagens_total: mensagens, convite_url: process.env.CONVITE_URL || null });
+  res.json({ ...s, perfis_publicos: publicos, mensagens_total: mensagens });
 });
 
 // Lista de perfis públicos. ?busca=nome  ?ordem=nome|nivel

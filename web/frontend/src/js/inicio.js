@@ -52,8 +52,8 @@ async function carregar() {
   // ----- hero -----
   // *trecho* entre asteriscos ganha um sublinhado feito à mão
   document.querySelector('[data-descricao]').innerHTML = esc(s?.descricao || conteudo.descricao).replace(/\*(.+?)\*/g, '<span class="marca-texto">$1</span>');
-  const convite = s?.convite_url || conteudo.conviteUrl;
-  document.querySelectorAll('[data-convite]').forEach((a) => (a.href = convite));
+  // o canhoto mostra o número do próximo lugar: quem entrar agora será o membro Nº (total + 1)
+  if (s?.membros_total) document.querySelector('[data-ingresso-num]').textContent = `Nº ${String(s.membros_total + 1).padStart(6, '0')}`;
 
   const numeros = [
     [s?.membros_total, 'membros', -2],
@@ -63,7 +63,7 @@ async function carregar() {
   document.querySelector('[data-numeros]').innerHTML = numeros
     .map(
       ([n, rotulo, r, extra = '']) =>
-        `<div class="canhoto-num cai ${extra}" style="--r:${r}deg"><strong>${numero(n)}</strong><span>${rotulo}</span></div>`,
+        `<div class="canhoto-num cai ${extra}" style="--r:${r}deg"><strong>${n == null ? '—' : numero(n)}</strong><span>${rotulo}</span></div>`,
     )
     .join('');
 
