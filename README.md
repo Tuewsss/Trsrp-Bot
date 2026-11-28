@@ -12,7 +12,7 @@ Bot do Discord + site do servidor TRANSEX RP, com estética de papel (colagem, r
 - **data/servidor.db**: banco SQLite compartilhado. É criado sozinho e não vai pro GitHub.
 - **shared/**: código usado pelo bot e pelo backend (estrutura do banco e fórmula de níveis).
 - **web/backend/**: API em Express. Só **lê** o banco e entrega JSON pro site.
-- **web/frontend/**: site em HTML, CSS e JS puro com Vite. Se a API estiver desligada, mostra dados de exemplo.
+- **web/frontend/**: site em HTML, CSS e JS puro com Vite. Se a API estiver desligada, os números aparecem como "—" e o álbum avisa que está fechado.
 
 ## Pré-requisitos
 
@@ -26,13 +26,13 @@ cd bot
 npm install
 copy .env.example .env    # só se ainda não tiver o .env; depois preencha
 npm run deploy            # registra os comandos (rode de novo quando criar/mudar comandos)
+npm run importar          # opcional, com o bot desligado: conta as mensagens antigas e recalcula o XP
 npm run dev
 
 # 2) API
 cd web/backend
 npm install
 copy .env.example .env
-npm run exemplos          # opcional: cria membros de exemplo pra testar o site
 npm run dev               # http://localhost:3001/api
 
 # 3) Site
@@ -40,8 +40,6 @@ cd web/frontend
 npm install
 npm run dev               # http://localhost:5173
 ```
-
-> Para apagar os membros de exemplo: `npm run exemplos -- --apagar` (dentro de web/backend).
 
 ### Configurar no Portal do Desenvolvedor do Discord
 
@@ -71,6 +69,8 @@ Em **Bot → Privileged Gateway Intents**, ative **Server Members Intent**. Sem 
 
 ## Privacidade
 
+- O servidor é **privado**: o site não tem link de convite. O ingresso "ADMITS ONE" só avisa que a entrada é por convite e mostra o número do próximo lugar (total de membros + 1).
+
 - Um membro só aparece no site se usar `/perfil site aparecer:true`.
 - A staff aparece sempre, mas só com nome, avatar e cargo. Pronomes só se a pessoa deixou o perfil público.
 - Bio e nomes são "escapados" antes de ir pro HTML (`esc()` em `comum.js`), então ninguém consegue injetar código pela bio.
@@ -79,7 +79,7 @@ Em **Bot → Privileged Gateway Intents**, ative **Server Members Intent**. Sem 
 
 | Rota | Retorna |
 |---|---|
-| `GET /api/servidor` | Nome, membros, online, total de mensagens, convite |
+| `GET /api/servidor` | Nome, membros, online e total de mensagens |
 | `GET /api/membros?busca=&ordem=nivel\|nome` | Perfis públicos |
 | `GET /api/membros/:id` | Um perfil público + posição no ranking |
 | `GET /api/ranking?limite=10` | Top por XP (só perfis públicos) |
