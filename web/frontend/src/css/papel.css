@@ -1,0 +1,437 @@
+/* =========================================================
+   TRANSEX RP — estética de papel
+   Preto e branco, retícula de jornal, recortes, fita e clipes.
+   As variáveis abaixo são o "kit" de design: mude aqui e muda tudo.
+   ========================================================= */
+
+:root {
+  --papel: #f7f6f3;
+  --papel-claro: #fbfaf7;
+  --papel-escuro: #e6e2da;
+  --tinta: #1c1b1a;
+  --grafite: #4b4946;
+  --cinza: #8e8a84;
+  --linha: #d6d1c8;
+  --fita: rgba(214, 209, 199, 0.72);
+
+  --f-titulo: 'Playfair Display', Georgia, serif;
+  --f-script: 'Pinyon Script', 'Brush Script MT', cursive;
+  --f-rotulo: 'Jost', 'Futura', 'Century Gothic', sans-serif; /* rótulos, menu, botões, textos pequenos */
+  --f-texto: 'Libre Caslon Text', Georgia, serif;
+
+  --sombra: 0 1px 1px rgba(0, 0, 0, 0.08), 0 6px 14px -6px rgba(0, 0, 0, 0.28);
+  --sombra-forte: 0 2px 2px rgba(0, 0, 0, 0.1), 0 18px 30px -12px rgba(0, 0, 0, 0.35);
+
+  /* textura de papel (ruído em SVG) */
+  --grao: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* fibras maiores, tipo papel de aquarela */
+  --fibras: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.01 .025' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  /* retícula (pontinhos de jornal) */
+  --reticula: radial-gradient(circle, rgba(28, 27, 26, 0.55) 0.9px, transparent 1.3px) 0 0 / 4px 4px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; overflow-x: clip; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--tinta);
+  background-color: var(--papel);
+  font-family: var(--f-texto);
+  font-size: 17px;
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+/* grão por cima de tudo, sem atrapalhar cliques */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: var(--grao);
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  z-index: 100;
+}
+
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+::selection { background: var(--tinta); color: var(--papel); }
+
+:focus-visible { outline: 2px dashed var(--tinta); outline-offset: 4px; }
+
+.container { width: min(1120px, 100% - 40px); margin-inline: auto; }
+
+/* ---------- tipografia ---------- */
+
+.titulo {
+  font-family: var(--f-titulo);
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  line-height: 0.95;
+  margin: 0;
+}
+.script { font-family: var(--f-script); font-weight: 400; }
+.maquina { font-family: var(--f-rotulo); letter-spacing: 0.04em; }
+
+.chamada {
+  font-family: var(--f-rotulo);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--grafite);
+}
+
+.secao { padding: 90px 0; position: relative; overflow-x: clip; }
+
+.secao-cabeca {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 44px;
+}
+.secao-cabeca h2 { font-size: clamp(2.4rem, 5vw, 3.6rem); }
+.secao-cabeca .script { font-size: clamp(2rem, 4vw, 2.8rem); color: var(--grafite); transform: translateY(6px); }
+.secao-cabeca .linha-fina { flex: 1; min-width: 60px; border-top: 1px solid var(--tinta); align-self: center; }
+
+.coracao { display: inline-block; width: 0.85em; height: 0.85em; vertical-align: -0.05em; }
+
+/* ---------- navegação: tira de papel rasgada ---------- */
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--papel-claro);
+  box-shadow: 0 6px 14px -10px rgba(0, 0, 0, 0.4);
+  clip-path: polygon(0 0, 100% 0, 100% 86%, 97% 92%, 93% 86%, 88% 95%, 82% 87%, 77% 93%, 71% 86%, 65% 96%, 59% 88%, 53% 94%, 47% 86%, 41% 95%, 35% 87%, 29% 93%, 23% 86%, 17% 96%, 11% 88%, 6% 94%, 2% 87%, 0 92%);
+  padding-bottom: 8px;
+}
+.nav .container { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 64px; }
+.nav .marca { font-family: var(--f-titulo); font-weight: 900; font-size: 1.35rem; text-decoration: none; letter-spacing: 0.04em; }
+.nav .marca .script { font-weight: 400; font-size: 1.5rem; margin-left: 4px; }
+.nav ul { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; }
+.nav ul a {
+  font-family: var(--f-rotulo);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  padding: 4px 2px;
+  background: linear-gradient(var(--tinta), var(--tinta)) left 100% / 0 1px no-repeat;
+  transition: background-size 0.25s ease;
+}
+.nav ul a:hover, .nav ul a[aria-current='page'] { background-size: 100% 1px; }
+
+@media (max-width: 640px) {
+  .nav ul { gap: 10px; }
+  .nav .container { width: calc(100% - 28px); }
+  .nav ul a { font-size: 0.68rem; letter-spacing: 0.06em; }
+  .nav .marca .script { display: none; }
+}
+
+/* ---------- peças de colagem ---------- */
+
+/* fita adesiva */
+.fita {
+  position: absolute;
+  width: 110px;
+  height: 30px;
+  background: var(--fita);
+  backdrop-filter: blur(0.5px);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  clip-path: polygon(3% 0, 97% 4%, 100% 30%, 96% 55%, 100% 80%, 97% 100%, 2% 96%, 0 70%, 4% 45%, 0 20%);
+  z-index: 3;
+}
+
+/* adesivo: contorno branco + sombra, como os recortes da logo */
+.adesivo {
+  filter: drop-shadow(0 0 0 #fff) drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff)
+    drop-shadow(0 -2px 0 #fff) drop-shadow(0 6px 8px rgba(0, 0, 0, 0.25));
+}
+
+/* foto polaroid */
+.polaroid {
+  --r: 0deg;
+  position: relative;
+  background: var(--papel-claro);
+  padding: 12px 12px 18px;
+  box-shadow: var(--sombra);
+  transform: rotate(var(--r));
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s;
+}
+.polaroid::before { /* grão do papel da foto */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--grao);
+  opacity: 0.18;
+  pointer-events: none;
+}
+
+/* imagem com cara de impressa em jornal */
+.impresso { position: relative; overflow: hidden; background: var(--papel-escuro); }
+.impresso img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.15) brightness(1.04); }
+.impresso::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--reticula);
+  mix-blend-mode: multiply;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* mancha de aquarela cinza (decoração de fundo) */
+/* o degradê some por completo antes da borda: nada de contorno duro */
+.mancha {
+  position: absolute;
+  background: radial-gradient(closest-side, rgba(60, 58, 55, 0.17), rgba(60, 58, 55, 0.07) 55%, transparent 100%);
+  pointer-events: none;
+  z-index: -1;
+  animation:
+    mancha-ferve 1.05s steps(1) infinite,
+    mancha-deriva 7s steps(14) infinite alternate;
+}
+.mancha::after { content: ''; position: absolute; inset: 0; background: var(--reticula); opacity: 0.35; mask: radial-gradient(closest-side, #000 35%, transparent); }
+
+/* ---------- recortes: gravuras antigas (só a tinta, fundo transparente) ---------- */
+.recorte {
+  position: absolute;
+  width: var(--w, 120px);
+  max-width: none;
+  rotate: var(--r, 0deg);
+  opacity: 0.82;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  transform-origin: 50% 90%;
+  animation:
+    ferve 0.75s steps(1) infinite,
+    balanca 2.6s steps(3) infinite alternate;
+}
+.recorte-frente { z-index: 4; opacity: 0.92; }
+@keyframes balanca { to { rotate: calc(var(--r, 0deg) + 3deg); } }
+/* no celular, só os recortes que não atrapalham a leitura */
+@media (max-width: 880px) { .recorte[data-parallax], .recorte[data-cai]:not(.bot-cartao .recorte) { display: none; } }
+
+/* ---------- animação "stop motion" (poucos quadros, como papel recortado) ----------
+   ferve: o contorno treme trocando de filtro a cada quadro (filtros SVG em comum.js) */
+@keyframes mancha-ferve {
+  0% { filter: url(#mancha-1); }
+  33% { filter: url(#mancha-2); }
+  66% { filter: url(#mancha-3); }
+}
+@keyframes mancha-deriva { to { translate: 18px -14px; scale: 1.05; } }
+
+@keyframes ferve {
+  0% { filter: url(#ferve-1); }
+  33% { filter: url(#ferve-2); }
+  66% { filter: url(#ferve-3); }
+}
+
+/* clipe de papel (svg) */
+.clipe { position: absolute; width: 26px; height: 72px; z-index: 4; color: #9a978f; }
+
+/* ---------- ingresso "ADMITS ONE" ---------- */
+
+.ingresso {
+  --furo: 9px;
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: auto 1fr;
+  align-items: stretch;
+  min-width: min(300px, 100%);
+  background: var(--papel-claro);
+  color: var(--tinta);
+  text-decoration: none;
+  box-shadow: var(--sombra);
+  /* picote nas laterais */
+  -webkit-mask: radial-gradient(circle at 0 50%, transparent var(--furo), #000 calc(var(--furo) + 0.5px)) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent var(--furo), #000 calc(var(--furo) + 0.5px)) right / 51% 100% no-repeat;
+  mask: radial-gradient(circle at 0 50%, transparent var(--furo), #000 calc(var(--furo) + 0.5px)) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent var(--furo), #000 calc(var(--furo) + 0.5px)) right / 51% 100% no-repeat;
+  transform: rotate(-2deg);
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ingresso:hover { transform: rotate(0deg) translateY(-3px) scale(1.02); }
+.ingresso .canhoto {
+  display: grid;
+  place-items: center;
+  padding: 14px 16px 14px 22px;
+  border-right: 2px dashed var(--cinza);
+  font-family: var(--f-rotulo);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+}
+.ingresso .corpo { padding: 14px 26px 14px 20px; display: grid; gap: 2px; }
+.ingresso .corpo .topo { font-family: var(--f-rotulo); font-size: 0.78rem; letter-spacing: 0.24em; border: 1.5px solid var(--tinta); justify-self: start; padding: 1px 8px; }
+.ingresso .corpo strong { font-family: var(--f-titulo); font-size: 1.55rem; line-height: 1.1; }
+.ingresso .corpo small { font-family: var(--f-script); font-size: 1.3rem; color: var(--grafite); line-height: 1; }
+
+/* ---------- botões e etiquetas ---------- */
+
+.etiqueta {
+  display: inline-block;
+  font-family: var(--f-rotulo);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  padding: 2px 10px;
+  background: var(--tinta);
+  color: var(--papel);
+  transform: rotate(-1.5deg);
+}
+.etiqueta.clara { background: var(--papel-escuro); color: var(--tinta); }
+
+.botao-papel {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--f-rotulo);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.85rem;
+  text-decoration: none;
+  padding: 10px 18px;
+  border: 1.5px solid var(--tinta);
+  background: transparent;
+  color: var(--tinta);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.botao-papel:hover { background: var(--tinta); color: var(--papel); }
+
+/* ---------- barra de XP desenhada ---------- */
+
+.barra-xp {
+  height: 12px;
+  border: 1.5px solid var(--tinta);
+  border-radius: 2px 5px 3px 6px;
+  padding: 2px;
+  background: var(--papel-claro);
+}
+.barra-xp > span {
+  display: block;
+  height: 100%;
+  background: repeating-linear-gradient(-45deg, var(--tinta) 0 3px, transparent 3px 6px);
+  border-radius: 1px;
+  transition: width 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ---------- rodapé: folha mais escura com a borda de cima rasgada ---------- */
+
+.rodape {
+  position: relative;
+  margin-top: 60px;
+  padding: 70px 0 28px;
+  background: var(--papel-escuro);
+}
+.rodape::before { /* borda rasgada */
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -13px;
+  height: 14px;
+  background: var(--papel-escuro);
+  clip-path: polygon(0 60%, 3% 20%, 7% 70%, 12% 10%, 17% 65%, 22% 25%, 28% 80%, 33% 15%, 39% 60%, 45% 5%, 51% 70%, 56% 30%, 62% 85%, 68% 20%, 73% 60%, 79% 10%, 85% 75%, 90% 25%, 95% 65%, 100% 30%, 100% 100%, 0 100%);
+}
+
+.rodape-grade {
+  display: grid;
+  grid-template-columns: 1.5fr 0.8fr 1fr auto;
+  gap: 40px;
+  align-items: start;
+}
+
+.rodape-marca .titulo { font-size: 2.2rem; text-decoration: none; letter-spacing: 0.03em; display: inline-block; }
+.rodape-marca .titulo .script { font-weight: 400; font-size: 0.8em; color: var(--grafite); }
+.rodape-marca .assinatura { display: block; font-size: 1.7rem; color: var(--grafite); margin-top: 6px; line-height: 1; }
+.rodape-marca p {
+  margin: 14px 0 0;
+  font-family: var(--f-rotulo);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cinza);
+  max-width: 30ch;
+}
+
+.rodape-links { display: grid; gap: 8px; justify-items: start; }
+.rodape-links .chamada { font-size: 0.7rem; margin-bottom: 4px; padding-bottom: 6px; border-bottom: 1px solid var(--tinta); }
+.rodape-links a {
+  font-family: var(--f-titulo);
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-decoration: none;
+  background: linear-gradient(var(--tinta), var(--tinta)) left 100% / 0 1px no-repeat;
+  transition: background-size 0.25s ease;
+}
+.rodape-links a:hover { background-size: 100% 1px; }
+
+/* selo postal com a logo */
+.selo-postal {
+  position: relative;
+  width: 132px;
+  height: 156px;
+  padding: 8px;
+  transform: rotate(4deg);
+  justify-self: end;
+  /* picote: bolinhas da cor do rodapé nas bordas */
+  background: radial-gradient(circle, var(--papel-escuro) 3.6px, transparent 4.2px) -6px -6px / 12px 12px, var(--papel-claro);
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.18));
+}
+.selo-miolo {
+  position: relative;
+  height: 100%;
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  justify-items: center;
+  align-items: center;
+  padding: 8px 6px 6px;
+  background: var(--papel-claro);
+  border: 1px solid var(--linha);
+}
+.selo-miolo img { width: 88px; }
+.selo-miolo span { font-family: var(--f-rotulo); font-size: 0.55rem; letter-spacing: 0.2em; }
+.selo-miolo strong { font-family: var(--f-titulo); font-size: 1.1rem; line-height: 1; }
+
+.rodape-base {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 20px;
+  margin-top: 56px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(28, 27, 26, 0.18);
+  font-family: var(--f-rotulo);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--grafite);
+}
+
+@media (max-width: 880px) {
+  .rodape-grade { grid-template-columns: 1fr 1fr; gap: 36px 24px; }
+  .rodape-marca { grid-column: 1 / -1; }
+  .selo-postal { grid-column: 1 / -1; justify-self: center; }
+}
+
+/* ---------- animação de entrada (papel caindo na mesa) ---------- */
+
+.cai { opacity: 0; transform: translateY(14px) rotate(var(--r, 0deg)); transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.cai.visivel { opacity: 1; transform: translateY(0) rotate(var(--r, 0deg)); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .cai { opacity: 1; transform: rotate(var(--r, 0deg)); }
+}
+
+/* Jost fica melhor um pouco mais encorpada nos rótulos em maiúsculas */
+.chamada, .nav ul a, .botao-papel, .etiqueta, .ingresso .canhoto, .ingresso .corpo .topo, .canhoto-num span { font-weight: 500; }

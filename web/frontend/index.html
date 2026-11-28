@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TRANSEX RP ♥</title>
+    <meta name="description" content="Servidor de Discord TRANSEX RP: membros, staff, regras e convite." />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+    <link rel="apple-touch-icon" href="/favicon-192.png" />
+    <script type="module" src="/src/js/inicio.js"></script>
+  </head>
+  <body>
+    <!-- Tela de Natal: cobre o site antes do CSS carregar; sai se já foi vista nesta sessão -->
+    <div id="carta-natal" style="position: fixed; inset: 0; z-index: 1000; background: #f7f6f3"></div>
+    <script>
+      try { if (sessionStorage.getItem('natal-2026-visto')) document.getElementById('carta-natal').remove(); } catch (e) {}
+    </script>
+    <main>
+      <!-- ========== HERO ========== -->
+      <header class="hero">
+        <div class="revoada" aria-hidden="true"></div>
+
+        <div class="container">
+          <div class="mancha" style="width: 560px; height: 460px; left: -300px; top: -90px"></div>
+          <div class="mancha" style="width: 420px; height: 360px; right: -220px; bottom: -110px; transform: rotate(40deg)"></div>
+          <!-- recortes (gravuras de domínio público, ver public/recortes) -->
+          <img class="recorte" data-parallax="0.6" src="/recortes/andorinha.png" alt="" style="--w: 108px; left: 44%; top: -66px; --r: 8deg" />
+          <img class="recorte" data-parallax="1" src="/recortes/violeta.png" alt="" style="--w: 74px; left: -70px; bottom: -64px; --r: -10deg" />
+
+          <div class="hero-texto">
+            <span class="chamada" data-chamada></span>
+            <h1 class="titulo">TRANSEX <span class="rp">roleplay</span></h1>
+            <p class="descricao" data-descricao>&nbsp;</p>
+
+            <div class="hero-acoes">
+              <a class="ingresso" data-convite href="#" target="_blank" rel="noopener">
+                <span class="canhoto">Nº 000001</span>
+                <span class="corpo">
+                  <span class="topo">ADMITS ONE</span>
+                  <strong>Entrar no servidor</strong>
+                  <small>te esperamos lá</small>
+                </span>
+              </a>
+              <a class="botao-papel" href="membros.html">ver membros <span data-coracao></span></a>
+            </div>
+
+            <div class="numeros" data-numeros></div>
+          </div>
+
+          <figure class="hero-foto cai" style="margin: 0">
+            <div class="polaroid">
+              <span class="fita a"></span>
+              <span data-clipe></span>
+              <img src="/logo.webp" alt="Logo do TRANSEX RP: um coração em aquarela cercado de recortes de cisne, cavalo de carrossel e pássaros" />
+              <figcaption class="legenda" data-legenda></figcaption>
+            </div>
+            <span class="fita b"></span>
+            <img class="recorte recorte-frente" src="/recortes/azevinho.png" alt="" style="--w: 170px; left: -74px; bottom: -46px; --r: -24deg" />
+          </figure>
+        </div>
+      </header>
+
+      <!-- ========== O BOT ========== -->
+      <section class="secao" id="bot">
+        <div class="mancha" style="width: 480px; height: 380px; right: -120px; top: 120px"></div>
+        <div class="container" style="position: relative">
+          <div class="secao-cabeca">
+            <h2 class="titulo">O bot</h2>
+            <span class="script">feito só pra cá</span>
+            <span class="linha-fina"></span>
+            <img class="recorte" data-cai src="/recortes/cisne.png" alt="" style="--w: 128px; right: 70px; bottom: -6px; --r: 0deg" />
+          </div>
+
+          <div class="bot-grade">
+            <img class="recorte" data-cai src="/recortes/sino.png" alt="" style="--w: 70px; left: calc(46% - 34px); top: -46px; --r: -14deg" />
+            <img class="recorte" data-cai src="/recortes/rosa.png" alt="" style="--w: 100px; right: -56px; bottom: -110px; --r: -32deg" />
+            <!-- cartão de apresentação -->
+            <article class="bot-cartao cai">
+              <span class="fita"></span>
+              <img class="recorte" data-cai src="/recortes/pardal.png" alt="" style="--w: 104px; right: 150px; top: -76px; --r: 0deg" />
+              <span class="carimbo-exclusivo">exclusivo<small>TRANSEX RP</small></span>
+              <span class="chamada">cartão de apresentação</span>
+              <h3 class="titulo" data-bot-nome></h3>
+              <p data-bot-texto></p>
+              <span class="bot-rotulo">comandos</span>
+              <ul class="bot-comandos" data-bot-comandos></ul>
+            </article>
+
+            <!-- alguns pontos -->
+            <ol class="bot-pontos" data-bot-pontos></ol>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,34 @@
+# Dependências
+node_modules/
+
+# Segredos: qualquer .env (em qualquer pasta), menos os exemplos
+.env
+.env.*
+!.env.example
+
+# Banco de dados (membros, XP, perfis)
+data/
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Build do site
+dist/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Coisas locais / de apoio que não vão pro GitHub
+graphify-out/
+.vscode/
+.idea/
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini

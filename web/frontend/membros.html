@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Membros · TRANSEX RP ♥</title>
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+    <link rel="apple-touch-icon" href="/favicon-192.png" />
+    <script type="module" src="/src/js/membros.js"></script>
+  </head>
+  <body>
+    <main class="container">
+      <header class="cabeca-pagina">
+        <div class="mancha" style="width: 420px; height: 300px; right: -60px; top: 10px"></div>
+        <span class="chamada">álbum de recortes</span>
+        <h1 class="titulo">Membros <span class="script">do servidor</span></h1>
+        <p>
+          Só aparece aqui quem quis aparecer. Pra colocar o seu perfil no álbum, use
+          <span class="etiqueta clara">/perfil site aparecer:true</span> no Discord.
+        </p>
+      </header>
+
+      <div class="ferramentas">
+        <label class="busca">
+          <span class="sr-only" style="position: absolute; left: -9999px">Buscar membro</span>
+          <input type="search" placeholder="procurar alguém..." data-busca autocomplete="off" />
+        </label>
+        <div class="ordem" role="group" aria-label="Ordenar">
+          <button class="botao-papel" data-ordem="nivel" aria-pressed="true">por nível</button>
+          <button class="botao-papel" data-ordem="nome" aria-pressed="false">por nome</button>
+        </div>
+      </div>
+
+      <section class="grade-membros" data-grade aria-live="polite"></section>
+    </main>
+  </body>
+</html>
