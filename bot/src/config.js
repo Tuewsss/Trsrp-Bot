@@ -16,6 +16,15 @@ module.exports = {
   // IDs dos cargos de staff, do mais alto pro mais baixo (ex.: Dona,Admin,Mod)
   cargosStaff: lista(process.env.STAFF_CARGOS),
 
+  siteUrl: process.env.SITE_URL,
+
+  // Liga o Message Content Intent (precisa ativar no Portal do Desenvolvedor).
+  // Sem ele, o log de mensagens apagadas/editadas e o arquivo do ticket não têm o texto.
+  lerConteudo: ['1', 'true', 'sim'].includes(String(process.env.LER_CONTEUDO).toLowerCase()),
+
+  // IDs de usuário com nível Dono (a dona do servidor já entra sozinha)
+  donos: lista(process.env.DONOS),
+
   xp: {
     min: numero(process.env.XP_MIN, 15),
     max: numero(process.env.XP_MAX, 25),

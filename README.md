@@ -53,19 +53,26 @@ Em **Bot → Privileged Gateway Intents**, ative **Server Members Intent**. Sem 
 | `WELCOME_CHANNEL_ID` | Canal das boas-vindas (vazio = canal de sistema do servidor) |
 | `NIVEL_CHANNEL_ID` | Onde avisar quando alguém sobe de nível (vazio = no próprio canal) |
 | `STAFF_CARGOS` | IDs dos cargos de staff, **do mais alto pro mais baixo**, separados por vírgula |
+| `DONOS` | IDs de usuário com nível Dono (a dona do servidor já é Dono sozinha) |
 | `XP_MIN`, `XP_MAX`, `XP_INTERVALO_S` | Quanto XP cada mensagem dá e de quanto em quanto tempo |
 
 ## Comandos do bot
 
-| Comando | O que faz |
-|---|---|
-| `/perfil ver [membro]` | Mostra nível, ranking, mensagens e bio |
-| `/perfil editar bio: pronomes:` | Muda a bio e os pronomes |
-| `/perfil site aparecer:` | Escolhe se o perfil aparece no site (**começa desligado**) |
-| `/top` | Ranking de quem mais conversa |
-| `/servidor` | Informações do servidor |
-| `/limpar quantidade:` | Apaga mensagens (só quem pode gerenciar mensagens) |
-| `/ajuda`, `/ping` | Lista de comandos e latência |
+Cada comando fica em `bot/src/commands/<categoria>/<comando>.js` (categorias: `adm`, `entretenimento`, `server`, `musica`, `xp`, `money`, `registros`). O `/ajuda` monta o menu sozinho a partir das pastas.
+
+**Níveis de acesso:** Todos → Staff (`ModerateMembers` ou cargo Staff) → Adm (`Administrator` ou cargo Adm) → Dono (dona do servidor e quem está em `DONOS`). Um comando declara `permissao: 'staff'` e, se precisar, `subPermissoes: { sub: 'dono' }`.
+
+| Comando | O que faz | Quem usa |
+|---|---|---|
+| `/ajuda [categoria]` | Lista os comandos com menu por categoria | Todos |
+| `/perfil ver/editar/site` | Perfil, bio, pronomes e se aparece no site (**começa desligado**) | Todos |
+| `/top`, `/servidor`, `/ping` | Ranking, informações do servidor e latência | Todos |
+| `/limpar quantidade:` | Apaga mensagens | Staff |
+| `/config ver/canal-logs/boas-vindas/cargo-staff/autorole/filtro` | Configura o bot | Adm |
+| `/config cargo-adm` | Define o cargo de Adm | Dono |
+| `/bot status/reiniciar` | Status e reinício do bot | Dono |
+
+O filtro de palavras usa o **AutoMod do Discord** (o bot precisa de *Gerenciar Servidor*). Os logs vão para os canais definidos em `/config canal-logs`.
 
 ## Privacidade
 

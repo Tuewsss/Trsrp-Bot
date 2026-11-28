@@ -49,6 +49,43 @@ const ESQUEMA = `
     atualizado_em  TEXT NOT NULL DEFAULT (datetime('now'))
   );
   CREATE INDEX IF NOT EXISTS idx_membros_xp ON membros (xp DESC);
+
+  -- Configurações do bot feitas pelo /config (valor guardado em JSON)
+  CREATE TABLE IF NOT EXISTS config (
+    chave          TEXT PRIMARY KEY,
+    valor          TEXT NOT NULL,
+    atualizado_em  TEXT NOT NULL DEFAULT (datetime('now'))
+  );
+
+  -- Tickets de suporte (/ticket)
+  CREATE TABLE IF NOT EXISTS tickets (
+    id             INTEGER PRIMARY KEY AUTOINCREMENT,
+    canal_id       TEXT UNIQUE,
+    user_id        TEXT NOT NULL,
+    assunto        TEXT,
+    aberto_em      TEXT NOT NULL DEFAULT (datetime('now')),
+    fechado_em     TEXT,
+    fechado_por    TEXT,
+    motivo         TEXT
+  );
+  CREATE INDEX IF NOT EXISTS idx_tickets_user ON tickets (user_id, fechado_em);
+
+  -- Lembretes (/lembrete); quando = timestamp em ms
+  CREATE TABLE IF NOT EXISTS lembretes (
+    id             INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id        TEXT NOT NULL,
+    canal_id       TEXT,
+    mensagem       TEXT NOT NULL,
+    quando         INTEGER NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS idx_lembretes_quando ON lembretes (quando);
+
+  -- Membros ausentes (/afk); desde = timestamp em ms
+  CREATE TABLE IF NOT EXISTS afk (
+    user_id        TEXT PRIMARY KEY,
+    motivo         TEXT,
+    desde          INTEGER NOT NULL
+  );
 `;
 
 function abrirBanco(caminho = process.env.DB_PATH || CAMINHO_PADRAO) {

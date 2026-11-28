@@ -1,12 +1,15 @@
 const { Events } = require('discord.js');
 const config = require('../config');
+const cfg = require('../servicos/configuracoes');
 const { sincronizarTudo, sincronizarServidor } = require('../servicos/membros');
+const { aplicarStatus } = require('../commands/adm/bot');
 
 module.exports = {
   name: Events.ClientReady,
   once: true,
   async execute(client) {
     console.log(`Bot online como ${client.user.tag}`);
+    aplicarStatus(client, cfg.get(cfg.CHAVES.statusBot));
 
     // O bot é dedicado a um servidor: usa o GUILD_ID (ou o primeiro em que estiver)
     const guild = client.guilds.cache.get(config.guildId) ?? client.guilds.cache.first();
