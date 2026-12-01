@@ -8,13 +8,14 @@ const {
 } = require('discord.js');
 const CATEGORIAS = require('../../categorias');
 const { NOMES, NIVEIS, nivelDe } = require('../../servicos/permissoes');
+const { COR, e } = require('../../visual');
 
 // Transforma um comando (e seus subcomandos) em linhas "/grupo sub — descrição"
 function linhasDoComando(cmd, nivelMembro) {
   const json = cmd.data.toJSON();
   const nivelDo = (chave) => NIVEIS[cmd.subPermissoes?.[chave] ?? cmd.permissao ?? 'todos'];
   const linha = (nome, desc, nivel) =>
-    nivel > nivelMembro ? null : `\`/${nome}\` — ${desc}${nivel > 0 ? ` *(${NOMES[nivel]})*` : ''}`;
+    nivel > nivelMembro ? null : `**\`/${nome}\`**\n-# ${desc}${nivel > 0 ? ` · só ${NOMES[nivel]}` : ''}`;
 
   const subs = (json.options ?? []).filter((o) => o.type === Tipo.Subcommand || o.type === Tipo.SubcommandGroup);
   if (!subs.length) return [linha(json.name, json.description, nivelDo(''))];
@@ -34,11 +35,11 @@ function telaCategoria(client, categoriaId, nivelMembro) {
     .filter(Boolean)
     .sort();
 
+  const corpo = linhas.length ? linhas.join('\n') : `${e('sono')} *Nenhum comando aqui ainda (ou nenhum liberado para você).*`;
   return new EmbedBuilder()
-    .setColor(0x1a1a1a)
-    .setTitle(`${cat.emoji} ${cat.nome}`)
-    .setDescription(`${cat.descricao}\n\n${linhas.join('\n') || '*Nenhum comando liberado para você aqui.*'}`.slice(0, 4096))
-    .setFooter({ text: `Seu nível: ${NOMES[nivelMembro]}` });
+    .setColor(COR)
+    .setDescription(`### ${cat.emoji} ${cat.nome}\n-# ${cat.descricao}\n\n${corpo}`.slice(0, 4096))
+    .setFooter({ text: `Seu nível: ${NOMES[nivelMembro]} · escolha outra categoria no menu` });
 }
 
 function menu(selecionada) {

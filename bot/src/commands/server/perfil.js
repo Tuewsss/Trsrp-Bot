@@ -4,12 +4,9 @@ const { salvarMembro } = require('../../servicos/membros');
 const { posicao } = require('../../servicos/xp');
 const { calcularNivel } = require('../../../../shared/niveis');
 
-const buscar = (id) => db.prepare('SELECT * FROM membros WHERE user_id = ?').get(id);
+const { COR, e, numero, barra } = require('../../visual');
 
-function barra(atual, total, tamanho = 12) {
-  const cheio = Math.round((atual / total) * tamanho);
-  return '▰'.repeat(cheio) + '▱'.repeat(tamanho - cheio);
-}
+const buscar = (id) => db.prepare('SELECT * FROM membros WHERE user_id = ?').get(id);
 
 module.exports = {
   data: new SlashCommandBuilder()
@@ -48,7 +45,7 @@ module.exports = {
       }
       if (bio !== null) db.prepare('UPDATE membros SET bio = ? WHERE user_id = ?').run(bio, interaction.user.id);
       if (pronomes !== null) db.prepare('UPDATE membros SET pronomes = ? WHERE user_id = ?').run(pronomes, interaction.user.id);
-      return interaction.reply({ content: 'Perfil atualizado ♥', flags: MessageFlags.Ephemeral });
+      return interaction.reply({ content: `${e('coracao')} Perfil atualizado!`, flags: MessageFlags.Ephemeral });
     }
 
     if (sub === 'site') {
@@ -68,17 +65,34 @@ module.exports = {
     const m = buscar(alvo.id);
     const n = calcularNivel(m.xp);
 
+    const pct = Math.floor((n.xpNoNivel / n.xpProximo) * 100);
+    const bio = m.bio
+      ? m.bio
+          .split('\n')
+          .map((l) => `> ${l}`)
+          .join('\n')
+      : '> *Sem bio ainda. Use `/perfil editar`.*';
+
+    const descricao = [
+      `### ${e('coracao')} ${m.nome}`,
+      `-# ${[m.pronomes, `@${alvo.user.username}`].filter(Boolean).join(' · ')}`,
+      '',
+      `${e('bio')} **Bio**`,
+      bio,
+      '',
+      `${e('nivel')} **Nível ${n.nivel}** · #${posicao(alvo.id)} no ranking`,
+      `${e('mensagens')} **${numero(m.mensagens)}** mensagens`,
+      `${e('site')} ${m.publico ? 'Aparece no site' : 'Não aparece no site'}`,
+      '',
+      `${e('xp')} **XP** ${numero(n.xpNoNivel)}/${numero(n.xpProximo)} · ${pct}%`,
+      `\`${barra(n.xpNoNivel, n.xpProximo, 16)}\``,
+      `-# Faltam ${numero(n.xpProximo - n.xpNoNivel)} XP para o nível ${n.nivel + 1}`,
+    ];
+
     const embed = new EmbedBuilder()
-      .setColor(m.cor ? parseInt(m.cor.slice(1), 16) : 0x1a1a1a)
-      .setAuthor({ name: m.pronomes ? `${m.nome} · ${m.pronomes}` : m.nome })
+      .setColor(m.cor ? parseInt(m.cor.slice(1), 16) : COR)
       .setThumbnail(alvo.displayAvatarURL({ size: 256 }))
-      .setDescription(m.bio || '*Sem bio ainda. Use `/perfil editar`.*')
-      .addFields(
-        { name: 'Nível', value: `**${n.nivel}** · #${posicao(alvo.id)}`, inline: true },
-        { name: 'Mensagens', value: String(m.mensagens), inline: true },
-        { name: 'No site', value: m.publico ? 'Sim' : 'Não', inline: true },
-        { name: `XP ${n.xpNoNivel}/${n.xpProximo}`, value: barra(n.xpNoNivel, n.xpProximo) },
-      );
-    await interaction.reply({ embeds: [embed] });
+      .setDescription(descricao.join('\n').slice(0, 4096));
+    await interaction.reply({ embeds: [embed], allowedMentions: { parse: [] } });
   },
 };
