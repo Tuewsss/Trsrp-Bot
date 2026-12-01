@@ -19,7 +19,8 @@ rotas.get('/saude', (_req, res) => res.json({ ok: true }));
 rotas.get('/servidor', (_req, res) => {
   const s = db.prepare('SELECT nome, icone_url, banner_url, descricao, membros_total, membros_online, criado_em, atualizado_em FROM servidor WHERE id = 1').get();
   const { publicos } = db.prepare(`SELECT COUNT(*) AS publicos FROM membros WHERE ${ATIVO} AND publico = 1`).get();
-  const { mensagens } = db.prepare(`SELECT COALESCE(SUM(mensagens), 0) AS mensagens FROM membros WHERE ${ATIVO}`).get();
+  // Total do servidor inclui quem já saiu (as mensagens continuam lá no Discord)
+  const { mensagens } = db.prepare('SELECT COALESCE(SUM(mensagens), 0) AS mensagens FROM membros WHERE bot = 0').get();
   res.json({ ...s, perfis_publicos: publicos, mensagens_total: mensagens });
 });
 
