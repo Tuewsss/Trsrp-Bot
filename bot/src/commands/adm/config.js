@@ -7,9 +7,14 @@ const {
   AutoModerationRuleEventType,
   AutoModerationRuleTriggerType,
   AutoModerationActionType,
+  ModalBuilder,
+  ActionRowBuilder,
+  TextInputBuilder,
+  TextInputStyle,
 } = require('discord.js');
 const cfg = require('../../servicos/configuracoes');
 const logs = require('../../servicos/logs');
+const { atualizarContador } = require('../../servicos/contador');
 
 const CANAIS_TEXTO = [ChannelType.GuildText, ChannelType.GuildAnnouncement];
 const NOME_REGRA = 'Trsrpbot · palavras proibidas';
@@ -103,11 +108,18 @@ async function ver(interaction) {
       { name: 'Canais de log', value: linhasLogs },
       {
         name: 'Boas-vindas',
-        value: `${bv.canal ? `<#${bv.canal}>` : 'Canal de sistema do servidor'}\n${bv.mensagem ? `> ${bv.mensagem.slice(0, 300)}` : '*Mensagem padrão*'}`,
+        value: `${bv.canal ? `<#${bv.canal}>` : 'Canal de sistema do servidor'}\n${bv.mensagem ? `> ${bv.mensagem.slice(0, 300)}` : '*Mensagem padrão*'}\nDespedida: ${bv.despedida === false ? 'não' : 'sim'}`,
       },
       { name: 'Cargo Staff', value: cargo(cfg.get(cfg.CHAVES.cargoStaff)), inline: true },
       { name: 'Cargo Adm', value: cargo(cfg.get(cfg.CHAVES.cargoAdm)), inline: true },
       { name: 'Autorole', value: cargo(cfg.get(cfg.CHAVES.autorole)), inline: true },
+      { name: 'Sugestões', value: cfg.get(cfg.CHAVES.canalSugestoes) ? `<#${cfg.get(cfg.CHAVES.canalSugestoes)}>` : '—', inline: true },
+      {
+        name: 'Contador',
+        value: cfg.get(cfg.CHAVES.contador) ? `<#${cfg.get(cfg.CHAVES.contador).canal}>` : '—',
+        inline: true,
+      },
+      { name: 'Regras', value: cfg.get(cfg.CHAVES.regras) ? 'Escritas' : '—', inline: true },
       { name: 'Palavras proibidas', value: filtro },
     );
   return interaction.reply({ embeds: [embed], flags: MessageFlags.Ephemeral });
@@ -133,7 +145,8 @@ async function boasVindas(interaction) {
   const mensagem = interaction.options.getString('mensagem');
   if (!botPodeEnviar(canal)) return interaction.reply(efemero(`Não consigo enviar mensagens e embeds em ${canal}.`));
 
-  cfg.set(cfg.CHAVES.boasVindas, { canal: canal.id, mensagem: mensagem ?? null });
+  const despedida = interaction.options.getBoolean('despedida') ?? cfg.get(cfg.CHAVES.boasVindas, {}).despedida ?? true;
+  cfg.set(cfg.CHAVES.boasVindas, { canal: canal.id, mensagem: mensagem ?? null, despedida });
   await interaction.reply(
     efemero(
       `✅ Boas-vindas em ${canal}${mensagem ? ' com a mensagem nova' : ' com a mensagem padrão'}.\n` +
@@ -190,6 +203,63 @@ async function filtro(interaction) {
   });
 }
 
+async function regras(interaction) {
+  const modal = new ModalBuilder()
+    .setCustomId(`cfgregras:${interaction.id}`)
+    .setTitle('Regras do servidor')
+    .addComponents(
+      new ActionRowBuilder().addComponents(
+        new TextInputBuilder()
+          .setCustomId('texto')
+          .setLabel('Texto do /regras (vazio apaga)')
+          .setStyle(TextInputStyle.Paragraph)
+          .setMaxLength(4000)
+          .setRequired(false)
+          .setValue(cfg.get(cfg.CHAVES.regras) ?? ''),
+      ),
+    );
+  await interaction.showModal(modal);
+
+  const envio = await interaction
+    .awaitModalSubmit({ filter: (i) => i.customId === `cfgregras:${interaction.id}`, time: 15 * 60_000 })
+    .catch(() => null);
+  if (!envio) return;
+
+  const texto = envio.fields.getTextInputValue('texto').trim() || null;
+  cfg.set(cfg.CHAVES.regras, texto);
+  await envio.reply(efemero(texto ? '✅ Regras salvas. Veja com `/regras`.' : '✅ Regras apagadas.'));
+  await logs.acao(interaction, 'servidor', { titulo: 'Regras alteradas', descricao: texto ? texto.slice(0, 1000) : '*(apagadas)*' });
+}
+
+async function sugestoes(interaction) {
+  const canal = interaction.options.getChannel('canal');
+  if (!botPodeEnviar(canal)) return interaction.reply(efemero(`Não consigo enviar mensagens e embeds em ${canal}.`));
+  if (!canal.permissionsFor(canal.guild.members.me).has(PermissionFlagsBits.AddReactions)) {
+    return interaction.reply(efemero(`Preciso poder reagir em ${canal} para a votação 👍/👎.`));
+  }
+  cfg.set(cfg.CHAVES.canalSugestoes, canal.id);
+  await interaction.reply(efemero(`✅ Sugestões vão para ${canal}.`));
+  await logs.acao(interaction, 'servidor', { titulo: 'Configuração alterada', descricao: `Canal de sugestões: ${canal}` });
+}
+
+async function contador(interaction) {
+  const canal = interaction.options.getChannel('canal');
+  const formato = interaction.options.getString('formato') ?? 'Membros: {total}';
+  if (!canal) {
+    cfg.set(cfg.CHAVES.contador, null);
+    await interaction.reply(efemero('✅ Contador de membros desligado.'));
+    return logs.acao(interaction, 'servidor', { titulo: 'Configuração alterada', descricao: 'Contador de membros: desligado' });
+  }
+  if (!formato.includes('{total}')) return interaction.reply(efemero('O formato precisa ter `{total}` no meio.'));
+  if (!canal.permissionsFor(canal.guild.members.me).has([PermissionFlagsBits.ViewChannel, PermissionFlagsBits.ManageChannels])) {
+    return interaction.reply(efemero(`Preciso de **Gerenciar Canal** em ${canal} para mudar o nome dele.`));
+  }
+  cfg.set(cfg.CHAVES.contador, { canal: canal.id, formato });
+  await atualizarContador(interaction.guild, true);
+  await interaction.reply(efemero(`✅ ${canal} vai mostrar a contagem de membros.\n-# O Discord só deixa trocar o nome 2 vezes a cada 10 minutos, então pode demorar um pouco para atualizar.`));
+  await logs.acao(interaction, 'servidor', { titulo: 'Configuração alterada', descricao: `Contador de membros: ${canal} (${formato})` });
+}
+
 module.exports = {
   permissao: 'adm',
   // Quem é Adm por cargo não pode escolher o próprio cargo de Adm
@@ -222,7 +292,8 @@ module.exports = {
         .addChannelOption((o) => o.setName('canal').setDescription('Onde dar boas-vindas').addChannelTypes(...CANAIS_TEXTO).setRequired(true))
         .addStringOption((o) =>
           o.setName('mensagem').setDescription('Pode usar {membro}, {nome}, {servidor} e {numero}').setMaxLength(1000),
-        ),
+        )
+        .addBooleanOption((o) => o.setName('despedida').setDescription('Avisar no mesmo canal quando alguém sai? (padrão: sim)')),
     )
     .addSubcommand((s) =>
       s
@@ -254,6 +325,20 @@ module.exports = {
             .addChoices({ name: 'Adicionar', value: 'adicionar' }, { name: 'Remover', value: 'remover' }),
         )
         .addStringOption((o) => o.setName('palavra').setDescription('A palavra (até 60 letras)').setMaxLength(60).setRequired(true)),
+    )
+    .addSubcommand((s) => s.setName('regras').setDescription('Escreve o texto que aparece no /regras'))
+    .addSubcommand((s) =>
+      s
+        .setName('sugestoes')
+        .setDescription('Define o canal onde caem as sugestões do /sugerir')
+        .addChannelOption((o) => o.setName('canal').setDescription('Canal das sugestões').addChannelTypes(...CANAIS_TEXTO).setRequired(true)),
+    )
+    .addSubcommand((s) =>
+      s
+        .setName('contador')
+        .setDescription('Canal de voz que mostra quantos membros há (sem canal = desliga)')
+        .addChannelOption((o) => o.setName('canal').setDescription('Canal de voz').addChannelTypes(ChannelType.GuildVoice))
+        .addStringOption((o) => o.setName('formato').setDescription('Ex.: "♥ Membros: {total}"').setMaxLength(90)),
     ),
 
   async execute(interaction) {
@@ -272,6 +357,12 @@ module.exports = {
         return definirCargo(interaction, cfg.CHAVES.autorole, 'Autorole', true);
       case 'filtro':
         return filtro(interaction);
+      case 'regras':
+        return regras(interaction);
+      case 'sugestoes':
+        return sugestoes(interaction);
+      case 'contador':
+        return contador(interaction);
     }
   },
 };

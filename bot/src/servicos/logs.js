@@ -34,7 +34,7 @@ function canalDoTipo(guild, tipo) {
  * registrar(guild, 'moderacao', { titulo, descricao, autor (User), alvo (User), campos, cor })
  * Nunca lança erro: log que falha não pode quebrar o comando.
  */
-async function registrar(guild, tipo, { titulo, descricao, autor, alvo, campos = [], cor } = {}) {
+async function registrar(guild, tipo, { titulo, descricao, autor, alvo, campos = [], cor, arquivos = [] } = {}) {
   try {
     const canal = canalDoTipo(guild, tipo);
     if (!canal?.isTextBased()) return;
@@ -49,7 +49,7 @@ async function registrar(guild, tipo, { titulo, descricao, autor, alvo, campos =
     if (alvo) embed.setThumbnail(alvo.displayAvatarURL({ size: 128 }));
     if (campos.length) embed.addFields(campos.slice(0, 25));
 
-    await canal.send({ embeds: [embed], allowedMentions: { parse: [] } });
+    await canal.send({ embeds: [embed], files: arquivos, allowedMentions: { parse: [] } });
   } catch (err) {
     console.error(`Log de ${tipo}:`, err.message);
   }

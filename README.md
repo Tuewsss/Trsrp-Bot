@@ -54,6 +54,8 @@ Em **Bot → Privileged Gateway Intents**, ative **Server Members Intent**. Sem 
 | `NIVEL_CHANNEL_ID` | Onde avisar quando alguém sobe de nível (vazio = no próprio canal) |
 | `STAFF_CARGOS` | IDs dos cargos de staff, **do mais alto pro mais baixo**, separados por vírgula |
 | `DONOS` | IDs de usuário com nível Dono (a dona do servidor já é Dono sozinha) |
+| `SITE_URL` | Link do site mostrado no `/site` |
+| `LER_CONTEUDO` | `true` para ler o texto das mensagens (precisa do Message Content Intent) |
 | `XP_MIN`, `XP_MAX`, `XP_INTERVALO_S` | Quanto XP cada mensagem dá e de quanto em quanto tempo |
 
 ## Comandos do bot
@@ -66,13 +68,21 @@ Cada comando fica em `bot/src/commands/<categoria>/<comando>.js` (categorias: `a
 |---|---|---|
 | `/ajuda [categoria]` | Lista os comandos com menu por categoria | Todos |
 | `/perfil ver/editar/site` | Perfil, bio, pronomes e se aparece no site (**começa desligado**) | Todos |
-| `/top`, `/servidor`, `/ping` | Ranking, informações do servidor e latência | Todos |
+| `/serverinfo`, `/userinfo`, `/avatar`, `/banner` | Informações do servidor e dos membros | Todos |
+| `/regras`, `/site`, `/sugerir`, `/ping` | Regras, link do site, sugestão com votação e latência | Todos |
+| `/lembrete tempo: mensagem:`, `/afk [motivo]` | Lembrete (10m, 2h, 1d...) e aviso de ausência | Todos |
+| `/ticket abrir` · `/ticket fechar` | Canal privado com a Staff · fecha e salva a conversa | Todos · Staff |
+| `/top` | Ranking de quem mais conversa | Todos |
 | `/limpar quantidade:` | Apaga mensagens | Staff |
-| `/config ver/canal-logs/boas-vindas/cargo-staff/autorole/filtro` | Configura o bot | Adm |
+| `/painel-tickets`, `/cargos-reacao` | Painéis fixos com botões (abrir ticket, pegar cargos) | Adm |
+| `/config ...` | `ver`, `canal-logs`, `boas-vindas`, `cargo-staff`, `autorole`, `filtro`, `regras`, `sugestoes`, `contador` | Adm |
+| `/logs ativar/desativar` | Liga e desliga cada tipo de log | Adm |
 | `/config cargo-adm` | Define o cargo de Adm | Dono |
 | `/bot status/reiniciar` | Status e reinício do bot | Dono |
 
-O filtro de palavras usa o **AutoMod do Discord** (o bot precisa de *Gerenciar Servidor*). Os logs vão para os canais definidos em `/config canal-logs`.
+O filtro de palavras usa o **AutoMod do Discord** (o bot precisa de *Gerenciar Servidor*). Os logs automáticos (mensagens, membros, cargos, voz e canais) vão para os canais definidos em `/config canal-logs`. Tickets e contador de membros precisam de *Gerenciar Canais* e *Gerenciar Cargos*.
+
+**Texto das mensagens:** para os logs de mensagens apagadas/editadas e o arquivo do ticket mostrarem o texto, ative **Message Content Intent** no Portal do Desenvolvedor e coloque `LER_CONTEUDO=true` no `.env`. Sem isso, o bot avisa que a mensagem foi apagada, mas sem o conteúdo.
 
 ## Privacidade
 

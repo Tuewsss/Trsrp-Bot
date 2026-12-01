@@ -1,8 +1,8 @@
 const { Events, MessageFlags } = require('discord.js');
 const { NOMES, nivelDe, nivelExigido } = require('../servicos/permissoes');
 
-async function avisarErro(interaction, err) {
-  console.error(`Erro no /${interaction.commandName}:`, err);
+async function avisarErro(interaction, onde, err) {
+  console.error(`Erro em ${onde}:`, err);
   const msg = { content: 'Deu erro ao executar isso 😢', flags: MessageFlags.Ephemeral };
   try {
     if (interaction.replied || interaction.deferred) await interaction.followUp(msg);
@@ -12,11 +12,25 @@ async function avisarErro(interaction, err) {
   }
 }
 
+// Botões, menus e formulários com customId "prefixo:acao:..."
+async function componente(interaction) {
+  const [prefixo, ...args] = interaction.customId.split(':');
+  const comp = interaction.client.componentes.get(prefixo);
+  if (!comp) return; // sem dono fixo: é de um coletor temporário (ex.: confirmar, ajuda)
+  try {
+    await comp.executar(interaction, args);
+  } catch (err) {
+    await avisarErro(interaction, `componente ${interaction.customId}`, err);
+  }
+}
+
 module.exports = {
   name: Events.InteractionCreate,
   async execute(interaction) {
-    const ehComando = interaction.isChatInputCommand();
-    if (!ehComando && !interaction.isAutocomplete()) return;
+    if (interaction.isButton() || interaction.isAnySelectMenu() || interaction.isModalSubmit()) {
+      return componente(interaction);
+    }
+    if (!interaction.isChatInputCommand() && !interaction.isAutocomplete()) return;
 
     const cmd = interaction.client.commands.get(interaction.commandName);
     if (!cmd) return;
@@ -36,7 +50,7 @@ module.exports = {
     try {
       await cmd.execute(interaction);
     } catch (err) {
-      await avisarErro(interaction, err);
+      await avisarErro(interaction, `/${interaction.commandName}`, err);
     }
   },
 };
