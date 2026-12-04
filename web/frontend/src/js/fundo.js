@@ -6,6 +6,7 @@
 // quadro, então fica nítido em telas retina e leve para o processador.
 // Vento com rajadas lentas, balanço próprio de cada floco, profundidade
 // ao rolar a página e o mouse afasta os flocos de leve.
+// Anda em poucos quadros por segundo ("stop motion"), como o resto do site.
 // Liga/desliga em conteudo.js (neve). Não roda com "reduzir movimento".
 // =========================================================
 import { conteudo } from './conteudo.js';
@@ -21,6 +22,11 @@ const CAMADAS = {
   cristal: { parte: 0.12, r: [7, 12], queda: [16, 26], vento: 0.8, alfa: [0.9, 1], balanco: [8, 14], rolagem: 0.4, suave: 0 },
 };
 const ORDEM = ['longe', 'meio', 'cristal', 'perto'];
+
+// "stop motion": a neve só é redesenhada QPS vezes por segundo (igual ao resto
+// do site) e cada floco treme um pouquinho a cada quadro, como papel recortado
+const QPS = 8;
+const TREMOR = 0.6; // px
 
 const entre = ([a, b]) => a + Math.random() * (b - a);
 
@@ -206,11 +212,13 @@ export function iniciarNeve() {
   }, { passive: true });
 
   // ---------- laço ----------
+  const intervalo = 1000 / QPS;
   let ultimo = performance.now();
   let tempo = 0;
   function quadro(agora) {
     requestAnimationFrame(quadro);
-    const dt = Math.min(0.05, (agora - ultimo) / 1000); // volta da aba escondida sem dar salto
+    if (agora - ultimo < intervalo - 2) return; // segura o quadro até dar a hora do próximo
+    const dt = Math.min(0.25, (agora - ultimo) / 1000); // volta da aba escondida sem dar salto
     ultimo = agora;
     tempo += dt;
 
@@ -253,16 +261,19 @@ export function iniciarNeve() {
         f.y += altura + margem * 3; // rolou a página pra baixo rápido
       }
 
-      // desenha
+      // desenha (com o tremor do quadro)
       const { img, lado } = f.sprite;
+      const px = (f.x + (Math.random() - 0.5) * 2 * TREMOR) * dpr;
+      const py = (f.y + (Math.random() - 0.5) * 2 * TREMOR) * dpr;
       ctx.globalAlpha = f.alfa;
       if (f.tipo === 'cristal') {
-        const c = Math.cos(f.giro);
-        const s = Math.sin(f.giro);
+        const giro = f.giro + (Math.random() - 0.5) * 0.08;
+        const c = Math.cos(giro);
+        const s = Math.sin(giro);
         const vira = 0.35 + 0.65 * Math.abs(Math.cos(tempo * f.virar + f.fase));
-        ctx.setTransform(c * dpr * vira, s * dpr * vira, -s * dpr, c * dpr, f.x * dpr, f.y * dpr);
+        ctx.setTransform(c * dpr * vira, s * dpr * vira, -s * dpr, c * dpr, px, py);
       } else {
-        ctx.setTransform(dpr, 0, 0, dpr, f.x * dpr, f.y * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, px, py);
       }
       ctx.drawImage(img, -lado / 2, -lado / 2, lado, lado);
     }
