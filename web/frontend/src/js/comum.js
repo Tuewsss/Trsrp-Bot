@@ -110,7 +110,6 @@ export function montarRodape() {
 
         <div class="rodape-links">
           <span class="chamada">servidor</span>
-          <span class="rodape-privado">Privado, só com convite</span>
           <a href="#" data-topo>Voltar ao topo ↑</a>
         </div>
 

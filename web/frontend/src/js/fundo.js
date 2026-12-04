@@ -215,20 +215,36 @@ export function iniciarNeve() {
   const intervalo = 1000 / QPS;
   let ultimo = performance.now();
   let tempo = 0;
+  // A rolagem é aplicada em TODO quadro da tela (a neve acompanha a página sem
+  // atraso); só a queda, o vento e o tremor andam em stop motion (QPS).
   function quadro(agora) {
     requestAnimationFrame(quadro);
-    if (agora - ultimo < intervalo - 2) return; // segura o quadro até dar a hora do próximo
-    const dt = Math.min(0.25, (agora - ultimo) / 1000); // volta da aba escondida sem dar salto
-    ultimo = agora;
-    tempo += dt;
+    const passo = agora - ultimo >= intervalo - 2;
+    if (!passo && rolou === 0) return; // nada mudou: mantém o quadro atual
 
-    const v = vento(tempo);
     const deslocamento = rolou;
     rolou = 0;
+    if (deslocamento) rolar(deslocamento);
+    if (passo) {
+      const dt = Math.min(0.25, (agora - ultimo) / 1000); // volta da aba escondida sem dar salto
+      ultimo = agora;
+      tempo += dt;
+      mover(dt);
+    }
+    desenhar();
+  }
 
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.clearRect(0, 0, tela.width, tela.height);
+  function rolar(deslocamento) {
+    for (const f of flocos) {
+      f.y -= deslocamento * f.cfg.rolagem;
+      const margem = f.sprite.lado;
+      if (f.y < -margem * 3) f.y += altura + margem * 3; // rolou pra baixo rápido
+      else if (f.y > altura + margem * 3) f.y -= altura + margem * 3; // rolou pra cima rápido
+    }
+  }
 
+  function mover(dt) {
+    const v = vento(tempo);
     for (let i = 0; i < flocos.length; i++) {
       let f = flocos[i];
       const { cfg } = f;
@@ -249,25 +265,31 @@ export function iniciarNeve() {
 
       const balanco = Math.cos(tempo * f.freq + f.fase) * f.amp;
       f.x += (v * cfg.vento + balanco + f.empurrao) * dt;
-      f.y += (f.queda + f.empurraoY) * dt - deslocamento * cfg.rolagem;
+      f.y += (f.queda + f.empurraoY) * dt;
       f.giro += f.girar * dt;
 
       const margem = f.sprite.lado;
       if (f.x < -margem) f.x += largura + margem * 2;
       else if (f.x > largura + margem) f.x -= largura + margem * 2;
-      if (f.y > altura + margem) {
-        f = flocos[i] = novoFloco(f.tipo, false);
-      } else if (f.y < -margem * 3) {
-        f.y += altura + margem * 3; // rolou a página pra baixo rápido
-      }
+      if (f.y > altura + margem) f = flocos[i] = novoFloco(f.tipo, false);
 
-      // desenha (com o tremor do quadro)
+      // tremor sorteado uma vez por quadro de stop motion (não treme ao rolar)
+      f.tx = (Math.random() - 0.5) * 2 * TREMOR;
+      f.ty = (Math.random() - 0.5) * 2 * TREMOR;
+      f.tg = (Math.random() - 0.5) * 0.08;
+    }
+  }
+
+  function desenhar() {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, tela.width, tela.height);
+    for (const f of flocos) {
       const { img, lado } = f.sprite;
-      const px = (f.x + (Math.random() - 0.5) * 2 * TREMOR) * dpr;
-      const py = (f.y + (Math.random() - 0.5) * 2 * TREMOR) * dpr;
+      const px = (f.x + (f.tx || 0)) * dpr;
+      const py = (f.y + (f.ty || 0)) * dpr;
       ctx.globalAlpha = f.alfa;
       if (f.tipo === 'cristal') {
-        const giro = f.giro + (Math.random() - 0.5) * 0.08;
+        const giro = f.giro + (f.tg || 0);
         const c = Math.cos(giro);
         const s = Math.sin(giro);
         const vira = 0.35 + 0.65 * Math.abs(Math.cos(tempo * f.virar + f.fase));
